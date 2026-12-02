@@ -1,5 +1,6 @@
 ---
 layout: link
+lang: en
 title: Software Ate the World. Now It’s Starving to Death
 date: 2026-12-02
 permalink: /links/:title/

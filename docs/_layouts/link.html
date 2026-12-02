@@ -2,7 +2,15 @@
 layout: default
 ---
 
-<div id="post-content">
+{% assign article_language = page.lang | split: '-' | first | downcase %}
+{% if article_language == 'en' %}
+  {% assign chinese_translation = site.posts | where: 'layout', 'link' | where: 'translation_of', page.url | where: 'lang', 'zh-CN' | first %}
+  {% if chinese_translation %}
+    <p><a href="{{ chinese_translation.url | relative_url }}" lang="zh-CN" hreflang="zh-CN">阅读中文版</a></p>
+  {% endif %}
+{% endif %}
+
+<div id="post-content"{% if page.lang %} lang="{{ page.lang | escape }}"{% endif %}>
   <!-- 自动生成的文章索引目录（默认隐藏，检测到至少 2 个小标题时自动插入到一级标题下方） -->
   <nav id="post-toc" class="post-toc" style="display: none;"></nav>
 
