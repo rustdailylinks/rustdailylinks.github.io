@@ -9,6 +9,10 @@ baseurl: ""               # 项目站必填；如果仓库是 <用户名>.github
 # ---------- 主题 ----------
 theme: jekyll-theme-primer
 
+header_pages:
+  - about.md
+  - links.md
+
 # ---------- 构建 ----------
 timezone: Asia/Shanghai              # 决定 _posts 文件名日期和页面日期的对应关系
 markdown: kramdown

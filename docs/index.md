@@ -3,11 +3,12 @@ layout: default
 title: 链接合集
 ---
 
-# 文章列表
+# 每日链接
 
-{% if site.posts.size > 0 %}
+{% assign daily_posts = site.posts | where: "layout", "post" %}
+{% if daily_posts.size > 0 %}
 <ul class="post-list">
-  {% for post in site.posts %}
+  {% for post in daily_posts %}
     <li>
       <span class="post-date">{{ post.date | date: "%Y-%m-%d" }}</span> · 
       <a href="{{ post.url | relative_url }}"><strong>{{ post.title }}</strong></a>

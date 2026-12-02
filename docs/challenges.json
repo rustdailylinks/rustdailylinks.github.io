@@ -3,7 +3,8 @@ layout: null
 permalink: /challenges.json
 ---
 {% assign entries = "" %}
-{% for post in site.posts reversed %}
+{% assign daily_posts = site.posts | where: "layout", "post" %}
+{% for post in daily_posts reversed %}
   {% assign e = post.challenges | where: "level", "easy" | first %}
   {% assign m = post.challenges | where: "level", "medium" | first %}
   {% assign h = post.challenges | where: "level", "hard" | first %}
